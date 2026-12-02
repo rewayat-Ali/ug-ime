@@ -1,0 +1,37 @@
+# build output
+bin/
+dist/
+obj/
+
+# generated sources
+tsf/src/KeyMap.h
+
+# binaries
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+
+# font binaries: not redistributable / too large. Users supply their own.
+# (Noto Naskh / Noto Sans Arabic are OFL and may be added back if needed.)
+fonts/
+
+# unrelated experiments
+web3d/
+models/
+
+# personal runtime data (never commit)
+data/lexicon.local.txt
+tests/*.png
+tests/capture*.txt
+tests/cap*.txt
+
+# OS / IDE
+Thumbs.db
+desktop.ini
+.DS_Store
+.vs/
+*.user
+*.suo
