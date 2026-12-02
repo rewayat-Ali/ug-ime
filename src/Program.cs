@@ -165,6 +165,25 @@ namespace UgIME
                 return;
             }
 
+            if (args.Length >= 1 && args[0] == "--updatecheck")
+            {
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                note = new NotifyToast();
+                note.Text = "UgIME toast";
+                UpdateService.CurrentVersion = UpdateService.DetectVersion();
+                System.Windows.Forms.Timer u1 = new System.Windows.Forms.Timer();
+                u1.Interval = 400;
+                u1.Tick += delegate { u1.Stop(); UpdateService.CheckNow(); };
+                u1.Start();
+                System.Windows.Forms.Timer u2 = new System.Windows.Forms.Timer();
+                u2.Interval = 20000;
+                u2.Tick += delegate { Application.Exit(); };
+                u2.Start();
+                Application.Run();
+                return;
+            }
+
             if (args.Length >= 1 && args[0] == "--toast")
             {
                 Application.EnableVisualStyles();
@@ -234,6 +253,7 @@ namespace UgIME
                 toast = new ToastForm();
                 note = new NotifyToast();
                 try { Stats.Load(); } catch { }
+                try { UpdateService.CurrentVersion = UpdateService.DetectVersion(); } catch { }
 
                 try { lex = Lexicon.LoadDefault(); } catch { lex = null; }
                 try { phrases = Phrases.Load(); } catch { phrases = new Phrases(); }
@@ -257,6 +277,7 @@ namespace UgIME
                     if (args[i] == "--translit") mode = InputMode.Translit;
                 }
                 hook.Install();
+                try { UpdateService.StartBackground(); } catch { }
 
                 if (capturePath != null) enabled = true;   // headless test starts enabled
                 if (capturePath != null) CaptureLine("PID " + System.Diagnostics.Process.GetCurrentProcess().Id);
@@ -432,6 +453,11 @@ namespace UgIME
 
             ToolStripMenuItem miExit = new ToolStripMenuItem(T("退出", "\u0686\u06d0\u0643\u0649\u0646\u0649\u0634"));
             miExit.Click += delegate { Shutdown(); };
+
+            ToolStripMenuItem miUpd = new ToolStripMenuItem(T("\u68C0\u67E5\u66F4\u65B0\u2026", "\u064A\u06D5\u06AD\u0649\u0644\u0627\u0634\u0646\u0649 \u062A\u06D5\u0643\u0634\u06C8\u0631\u06C8\u0634"));
+            miUpd.Click += delegate { UpdateService.CheckNow(); };
+            menu.Items.Add(miUpd);
+            menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(miExit);
 
             return menu;
@@ -809,6 +835,12 @@ namespace UgIME
         static void Notify(string title, string sub, int ms, bool uyghur)
         {
             try { if (note != null) note.Notify(title, sub, ms, uyghur); } catch { }
+        }
+
+        /// <summary>Used by UpdateService so it does not need the private field.</summary>
+        public static void NotifyPublic(string title, string sub, int ms, bool uyghur)
+        {
+            Notify(title, sub, ms, uyghur);
         }
 
         static void OnPetPick(int idx)

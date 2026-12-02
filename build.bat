@@ -5,7 +5,7 @@ set CSC=%windir%\Microsoft.NET\Framework64\v4.0.30319\csc.exe
 if not exist "%ROOT%bin" mkdir "%ROOT%bin"
 
 echo [1/2] building UgIME.exe
-"%CSC%" /nologo /platform:x64 /target:winexe /out:"%ROOT%bin\UgIME.exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll "%ROOT%src\UeyTranslit.cs" "%ROOT%src\KeyHook.cs" "%ROOT%src\TextInjector.cs" "%ROOT%src\CandidateForm.cs" "%ROOT%src\FontHelper.cs" "%ROOT%src\FontPickerForm.cs" "%ROOT%src\Prefs.cs" "%ROOT%src\Phrases.cs" "%ROOT%src\PhrasesForm.cs" "%ROOT%src\KeyboardForm.cs" "%ROOT%src\TraditionalMap.cs" "%ROOT%src\KeymapForm.cs" "%ROOT%src\ToastForm.cs" "%ROOT%src\Lexicon.cs" "%ROOT%src\PetForm.cs" "%ROOT%src\Stats.cs" "%ROOT%src\NotifyToast.cs" "%ROOT%src\Program.cs"
+"%CSC%" /nologo /platform:x64 /target:winexe /out:"%ROOT%bin\UgIME.exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll "%ROOT%src\UeyTranslit.cs" "%ROOT%src\KeyHook.cs" "%ROOT%src\TextInjector.cs" "%ROOT%src\CandidateForm.cs" "%ROOT%src\FontHelper.cs" "%ROOT%src\FontPickerForm.cs" "%ROOT%src\Prefs.cs" "%ROOT%src\Phrases.cs" "%ROOT%src\PhrasesForm.cs" "%ROOT%src\KeyboardForm.cs" "%ROOT%src\TraditionalMap.cs" "%ROOT%src\KeymapForm.cs" "%ROOT%src\ToastForm.cs" "%ROOT%src\Lexicon.cs" "%ROOT%src\PetForm.cs" "%ROOT%src\Stats.cs" "%ROOT%src\UpdateService.cs" "%ROOT%src\NotifyToast.cs" "%ROOT%src\Program.cs"
 if errorlevel 1 goto fail
 
 echo [2/3] building StatsTest.exe

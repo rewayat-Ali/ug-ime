@@ -20,9 +20,13 @@ static class Setup
     static int Main(string[] args)
     {
         bool silent = Array.IndexOf(args, "/S") >= 0;
+        bool launch = Array.IndexOf(args, "/LAUNCH") >= 0;
+        string logPath = Path.Combine(Path.GetTempPath(), "ugime-setup.log");
+        try { File.AppendAllText(logPath, DateTime.Now.ToString("HH:mm:ss") + " start silent=" + silent + " launch=" + launch + Environment.NewLine); } catch { }
         try
         {
             string target = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), AppName);
+            try { File.AppendAllText(logPath, "target=" + target + " user=" + Environment.UserName + Environment.NewLine); } catch { }
 
             // 1. stop a running copy so the exe can be replaced
             foreach (Process p in Process.GetProcessesByName(AppName))
@@ -93,7 +97,7 @@ static class Setup
                        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\UgIME"))
             {
                 uk.SetValue("DisplayName", DisplayName);
-                uk.SetValue("DisplayVersion", "0.8.0");
+                uk.SetValue("DisplayVersion", "0.9.0");
                 uk.SetValue("Publisher", "Rewayat");
                 uk.SetValue("DisplayIcon", exe);
                 uk.SetValue("InstallLocation", target);
@@ -105,7 +109,8 @@ static class Setup
             }
 
             // 7. run it
-            if (!silent) Process.Start(exe);
+            try { File.AppendAllText(logPath, "extracted ok, launching=" + ((!silent || launch) ? "yes" : "no") + Environment.NewLine); } catch { }
+            if (!silent || launch) Process.Start(exe);
 
             if (!silent)
             {
@@ -122,6 +127,7 @@ static class Setup
         }
         catch (Exception ex)
         {
+            try { File.AppendAllText(logPath, "ERROR " + ex.GetType().Name + ": " + ex.Message + Environment.NewLine); } catch { }
             if (!silent)
                 MessageBox.Show("安装失败：\n" + ex.Message, DisplayName,
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);

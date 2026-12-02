@@ -1,7 +1,7 @@
 ﻿# Build dist\UgIME-Setup-x.y.z.exe  (single file, requires admin, no external deps)
 $ErrorActionPreference = 'Stop'
 $proj = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$ver  = '0.8.0'
+$ver  = '0.9.0'
 $stage = Join-Path $proj 'dist\_stage'
 $zip  = Join-Path $proj 'dist\_payload.zip'
 $out  = Join-Path $proj "dist\UgIME-Setup-$ver.exe"

@@ -97,3 +97,47 @@ MIT — see [LICENSE](LICENSE).
 
 Third-party notice: the traditional key table was generated from Microsoft's published
 `KBDUGHR1` layout data (KLID 00000480); no Microsoft code is included.
+
+---
+
+## 自动更新 / Auto update
+
+App checks a manifest 6 s after start and then every 6 h (menu → 检查更新… also works).
+
+Sources are tried in order until one answers:
+
+1. `%APPDATA%\UgIME\update.txt` line 3 (custom URL — for testing / self-hosting)
+2. `https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/version.json`
+3. `https://raw.githubusercontent.com/<owner>/<repo>/main/version.json`
+4. `https://ghfast.top/https://raw.githubusercontent.com/<owner>/<repo>/main/version.json`
+
+`version.json` (repo root):
+
+```json
+{ "version": "0.9.1",
+  "url": "https://github.com/<owner>/<repo>/releases/download/v0.9.1/UgIME-Setup-0.9.1.exe",
+  "sha256": "<64 hex>", "size": 81920,
+  "notes": "修复…", "force": false }
+```
+
+Download is SHA-256 + size verified; a bad file is deleted and nothing is installed.
+The installer runs `/S /LAUNCH` (silent, then restart the app). Because it writes to
+`Program Files` it needs admin — expect **one UAC prompt** per update.
+
+Owner/repo default to `rewayat/ug-ime`; override in `src/UpdateService.cs` or
+per-machine with `update.txt` (line 1 owner, line 2 repo).
+
+### Cutting a release
+
+```powershell
+powershell -File release.ps1 -Version 0.9.1 -Notes "短语导入修复" -Push
+```
+
+That bumps the three version constants, builds everything, writes `version.json`
+(with hash/size and the GitHub release URL), commits, tags and pushes.
+Then attach `dist\UgIME-Setup-0.9.1.exe` to the `v0.9.1` release (the GitHub
+workflow does this automatically when a `v*` tag is pushed).
+
+### Logs
+
+`%APPDATA%\UgIME\update.log` — every check, download and launch attempt.

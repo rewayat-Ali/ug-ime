@@ -1,4 +1,4 @@
-# Build a UIAccess-signed copy of UgIME so it can type into elevated windows
+﻿# Build a UIAccess-signed copy of UgIME so it can type into elevated windows
 # (Task Manager, UAC prompts, regedit run as admin).
 # Output: C:\Program Files\UgIME\  (must live in a secure folder for uiAccess)
 
@@ -13,7 +13,7 @@ New-Item -ItemType Directory -Force -Path $stage | Out-Null
 $src = @(
   'UeyTranslit.cs','KeyHook.cs','TextInjector.cs','CandidateForm.cs','FontHelper.cs',
   'TraditionalMap.cs','KeymapForm.cs','ToastForm.cs','Lexicon.cs','PetForm.cs',
-  'FontPickerForm.cs','Prefs.cs','Phrases.cs','PhrasesForm.cs','KeyboardForm.cs','Stats.cs','NotifyToast.cs','Program.cs'
+  'FontPickerForm.cs','Prefs.cs','Phrases.cs','PhrasesForm.cs','KeyboardForm.cs','Stats.cs','NotifyToast.cs','UpdateService.cs','Program.cs'
 ) | ForEach-Object { Join-Path "$root\src" $_ }
 
 & $csc /nologo /platform:x64 /target:winexe "/win32manifest:$root\src\app-uia.manifest" `
