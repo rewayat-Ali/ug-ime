@@ -24,11 +24,11 @@ namespace UgIME
     /// </summary>
     public static class UpdateService
     {
-        const string DefaultOwner = "rewayat";
+        const string DefaultOwner = "rewayat-Ali";
         const string DefaultRepo = "ug-ime";
         const string ManifestName = "version.json";
 
-        public static string CurrentVersion = "0.9.0";
+        public static string CurrentVersion = "0.9.1";
 
         static bool busy;
         static DateTime lastAuto = DateTime.MinValue;

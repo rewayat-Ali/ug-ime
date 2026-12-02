@@ -97,7 +97,7 @@ static class Setup
                        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\UgIME"))
             {
                 uk.SetValue("DisplayName", DisplayName);
-                uk.SetValue("DisplayVersion", "0.9.0");
+                uk.SetValue("DisplayVersion", "0.9.1");
                 uk.SetValue("Publisher", "Rewayat");
                 uk.SetValue("DisplayIcon", exe);
                 uk.SetValue("InstallLocation", target);
