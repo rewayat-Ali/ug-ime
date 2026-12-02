@@ -3,9 +3,10 @@
 # Output: C:\Program Files\UgIME\  (must live in a secure folder for uiAccess)
 
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\Administrator\.openclaw\workspace\ug-ime'
+# tools\build-uia.ps1 -> repo root is the parent of tools\
+$root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $stage = Join-Path $root 'bin\uia'
-$dest = 'C:\Program Files\UgIME'
+$dest = Join-Path $env:ProgramFiles 'UgIME'
 $csc = "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 
 Write-Output '[1/6] compiling with uiAccess manifest'
@@ -70,4 +71,11 @@ $v = Get-AuthenticodeSignature "$dest\UgIME.exe"
 Write-Output "  $dest\UgIME.exe  =>  $($v.Status)"
 $info = (Get-Item "$dest\UgIME.exe").VersionInfo
 Write-Output "  size: $((Get-Item "$dest\UgIME.exe").Length)"
+
+# keep a copy next to the sources so the installer builder can pick it up
+$pkg = Join-Path $root 'dist\pkg'
+New-Item -ItemType Directory -Force -Path $pkg | Out-Null
+Copy-Item "$dest\UgIME.exe" (Join-Path $pkg 'UgIME.exe') -Force
+$cer = Join-Path $pkg 'UgIME.cer'
+Export-Certificate -Cert $cert -FilePath $cer -Force | Out-Null
 Write-Output 'DONE'
